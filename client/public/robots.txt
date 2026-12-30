@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vedantchaudhari.dev/sitemap.xml
+Sitemap: https://personal-website-mauve-one-84.vercel.app/sitemap.xml
