@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    {"source": "/projects/spacehub.png", "destination": "/projects/spacehub.webp", "permanent": false},
+    {"source": "/projects/spacehubMobile.png", "destination": "/projects/spacehubMobile.webp", "permanent": false}
+  ]
+}
