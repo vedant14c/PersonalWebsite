@@ -26,3 +26,8 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.temp
+# Private database exports (never commit)
+/database/portfolio-data.sql
+/database/*-dump.sql
+/database/*.dump
+/database/*.bak
