@@ -1,6 +1,6 @@
 # Vedant Chaudhari — Personal Portfolio
 
-[View the live portfolio](https://personal-website-mauve-one-84.vercel.app/)
+[View the live portfolio](https://personal-website-mauve-one-84.vercel.app/) · [Full project and maintenance guide](docs/PROJECT_GUIDE.md)
 
 A responsive React + Vite portfolio featuring selected projects, skills, education and certifications. The public site is self-contained; no database service is required to view it.
 
