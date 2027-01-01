@@ -3,20 +3,54 @@
     {
       "id": 3,
       "title": "SpaceHub AI Powered Rental Management System",
-      "description": "A full-stack property rental management system for listing properties, managing bookings, online payments, notifications, and role-based access.",
+      "description": "A rental-only platform with property listings, role-based booking requests and approvals, natural-language property search, and reviews. The hosted version demonstrates the rental workflow with sample data and no real payments.",
       "tech_stack": [
-        "Spring Boot",
         "React",
+        "Spring Boot",
         "Android",
-        "MySQL",
-        "Firebase",
-        "Razorpay"
+        "TiDB (MySQL-compatible)"
       ],
       "github_url": "https://github.com/vedant14c/SpaceHub-AI-Powered-Rental-Management-System",
-      "live_url": "",
+      "live_url": "https://frontend-delta-umber-33rl9qru0n.vercel.app/",
       "image_url": "",
       "is_featured": 1,
       "display_order": 1
+    },
+    {
+      "id": 5,
+      "title": "Digital Polling",
+      "description": "An institution election management platform with timed single-ballot voting, Excel-based voter roster import, election lifecycle management, and aggregate result reporting.",
+      "tech_stack": [
+        "React",
+        "Vite",
+        "Node.js",
+        "Express",
+        "TiDB",
+        "JWT",
+        "Excel"
+      ],
+      "github_url": "https://github.com/vedant14c/Digital-Polling",
+      "live_url": "https://digital-polling-vedant.vercel.app/",
+      "image_url": "",
+      "is_featured": 0,
+      "display_order": 2
+    },
+    {
+      "id": 6,
+      "title": "TechNest E-Commerce Platform",
+      "description": "A technology storefront with searchable and filterable product catalogs, detailed specifications, guest shopping bags, simulated checkout, and an admin dashboard for inventory and orders.",
+      "tech_stack": [
+        "Vite",
+        "JavaScript",
+        "Node.js",
+        "Express",
+        "TiDB"
+      ],
+      "github_url": "https://github.com/vedant14c/EcomWebsite",
+      "live_url": "https://technest-vedant.vercel.app/",
+      "image_url": "",
+      "is_featured": 0,
+      "display_order": 3
     },
     {
       "id": 4,
@@ -31,22 +65,7 @@
       "live_url": "",
       "image_url": "",
       "is_featured": 0,
-      "display_order": 2
-    },
-    {
-      "id": 5,
-      "title": "Digital Polling",
-      "description": "A web-based online voting platform with role-based access for voters and candidates, JDBC-based authentication, and real-time vote counting.",
-      "tech_stack": [
-        "J2EE",
-        "JDBC",
-        "MySQL"
-      ],
-      "github_url": "https://github.com/vedant14c/Digital-Polling",
-      "live_url": "",
-      "image_url": "",
-      "is_featured": 0,
-      "display_order": 3
+      "display_order": 4
     }
   ],
   "skills": [

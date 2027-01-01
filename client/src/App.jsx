@@ -5,6 +5,8 @@ import data from "./api/portfolio-data.json";
 const assetRoot = "";
 const nav = [["projects","Projects"],["skills","Skills"],["about","About"],["education","Education"],["certifications","Certifications"],["contact","Contact"]];
 const featured = data.projects.find(p => p.is_featured);
+const projectCount = String(data.projects.length).padStart(2, "0");
+const otherProjects = data.projects.filter(p => !p.is_featured).sort((a,b) => a.display_order-b.display_order);
 const skills = Object.entries(data.skills.reduce((groups, item) => {
     (groups[item.category] ??= []).push(item);
     return groups;
@@ -16,9 +18,12 @@ const SectionHeading = ({index, eyebrow, title, text}) => <div className="sectio
     {text && <p>{text}</p>}
 </div>;
 const Tags = ({items}) => <div className="tags">{items.map(x => <span key={x}>{x}</span>)}</div>;
+const ProjectGlyph = ({id}) => <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {id === 5 ? <><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 10 2.5 2.5L16 7M8 17h8"/></> : id === 6 ? <><path d="M5 8h14l2 12H3L5 8ZM8 10V6a4 4 0 0 1 8 0v4"/></> : <><path d="m9 6-6 6 6 6m6-12 6 6-6 6m-2-12-2 12"/></>}
+</svg>;
 const ProjectLink = ({project}) => <div className="project-links">
     {project.github_url && <a href={project.github_url} target="_blank" rel="noreferrer">View source <Arrow/></a>}
-    {project.live_url && <a href={project.live_url} target="_blank" rel="noreferrer">Live demo <Arrow/></a>}
+    {project.live_url && <a href={project.live_url} target="_blank" rel="noreferrer">View live <Arrow/></a>}
 </div>;
 
 export default function App() {
@@ -45,16 +50,16 @@ export default function App() {
           <div className="hero-socials"><a href={profile.github} target="_blank" rel="noreferrer">GitHub <Arrow/></a><a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <Arrow/></a><a href={"mailto:"+profile.email}>Email <Arrow/></a></div>
         </div>
         <div className="hero-panel">
-          <div className="hero-panel-top"><div className="panel-label"><span className="panel-dot"></span> PROJECT SPOTLIGHT</div><span className="panel-index">01 / 03</span></div>
+          <div className="hero-panel-top"><div className="panel-label"><span className="panel-dot"></span> PROJECT SPOTLIGHT</div><span className="panel-index">01 / {projectCount}</span></div>
           <div className="hero-panel-body">
-            <div className="visual-copy"><div className="visual-serial">01 — FULL STACK</div><strong>SpaceHub<span>.</span></strong><p>Rental management system</p><div className="visual-stack"><span>React</span><span>Spring Boot</span><span>MySQL</span></div></div>
+            <div className="visual-copy"><div className="visual-serial">01 — FULL STACK</div><strong>SpaceHub<span>.</span></strong><p>Rental management system</p><div className="visual-stack"><span>React</span><span>Spring Boot</span><span>TiDB</span></div></div>
             <div className="phone"><div className="phone-notch"></div><img src={assetRoot+"/projects/spacehubMobile.webp"} alt="SpaceHub rental platform on mobile"/></div>
             <div className="visual-cross one">+</div><div className="visual-cross two">+</div>
           </div>
           <a className="hero-panel-bottom" href="#projects"><span>WEB · ANDROID · BACKEND</span><span>Explore project <Arrow/></span></a>
         </div>
       </section>
-      <div className="shell proof-strip"><div className="proof-item"><strong>03</strong><span>Featured & selected<br/>projects</span></div><div className="proof-item"><strong>18</strong><span>Technical<br/>skills</span></div><div className="proof-item"><strong>02</strong><span>Academic<br/>qualifications</span></div><div className="proof-item proof-text"><span className="status-mark"></span><span>Web · Backend · Mobile</span></div></div>
+      <div className="shell proof-strip"><div className="proof-item"><strong>{projectCount}</strong><span>Featured & selected<br/>projects</span></div><div className="proof-item"><strong>18</strong><span>Technical<br/>skills</span></div><div className="proof-item"><strong>02</strong><span>Academic<br/>qualifications</span></div><div className="proof-item proof-text"><span className="status-mark"></span><span>Web · Backend · Mobile</span></div></div>
 
       <section id="projects" className="section shell">
         <SectionHeading index="01" eyebrow="SELECTED WORK" title="Built with purpose." text="A collection of practical applications, from end-to-end rental platforms to web-based systems."/>
@@ -62,8 +67,8 @@ export default function App() {
           <div className="feature-image"><div className="frame-top"><span className="window-dots"><i></i><i></i><i></i></span><span>SPACEHUB / WEB PLATFORM</span><span>01</span></div><img src={assetRoot+"/projects/spacehub.webp"} alt="SpaceHub web application dashboard" loading="lazy"/></div>
           <div className="feature-info"><div className="feature-kicker"><span className="status-mark"></span> FEATURED PROJECT</div><h3>{featured.title}</h3><p>{featured.description}</p><Tags items={featured.tech_stack}/><ProjectLink project={featured}/></div>
         </article>
-        <div className="project-grid">{data.projects.filter(p=>!p.is_featured).map((p,i) => <article className="project-card" key={p.id}>
-          <div className="project-card-top"><span className="project-number">0{i+2}</span><span className="card-type">WEB APPLICATION</span><span className="card-glyph" aria-hidden="true">{i===0?"▦":"◎"}</span></div>
+        <div className="project-grid">{otherProjects.map(p => <article className="project-card" key={p.id}>
+          <div className="project-card-top"><span className="project-number">{String(p.display_order).padStart(2,"0")}</span><span className="card-type">{p.live_url ? "LIVE WEB PROJECT" : "ACADEMIC PROJECT"}</span><span className="card-glyph" aria-hidden="true"><ProjectGlyph id={p.id}/></span></div>
           <h3>{p.title}</h3><p>{p.description}</p><Tags items={p.tech_stack}/><ProjectLink project={p}/>
         </article>)}</div>
       </section>
